@@ -1,0 +1,158 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<title>For Khadija 🪻</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #dcd6f7, #c3bef0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', cursive;
+  overflow: hidden;
+}
+
+/* 🍁 Snow-like falling leaves */
+.leaf {
+  position: absolute;
+  top: -10px;
+  font-size: 16px;
+  opacity: 0.85;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateX(0) translateY(-10px) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(20px) translateY(50vh) rotate(180deg);
+  }
+  100% {
+    transform: translateX(-20px) translateY(110vh) rotate(360deg);
+    opacity: 0.7;
+  }
+}
+
+/* Card */
+.card {
+  text-align: center;
+}
+
+/* Button */
+button {
+  padding: 14px 24px;
+  font-size: 17px;
+  border: none;
+  background: #7b6dc6;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.08);
+}
+
+/* Title */
+h1 {
+  display: none;
+  color: #4b3f72;
+  font-size: 2em;
+  margin-bottom: 10px;
+  animation: fade 1.5s ease forwards;
+}
+
+/* Text */
+#text {
+  display: none;
+  color: #2f2f2f;
+  font-size: 1.1em;
+  max-width: 320px;
+  margin: auto;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Fade animation */
+@keyframes fade {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <button onclick="show()">Click here pookie 🌷✨</button>
+
+  <h1 id="title">Happy Birthday Khadija 💜💞</h1>
+
+  <p id="text"></p>
+
+  <!-- 🎶 Music -->
+  <audio id="music" src="music.mp3"></audio>
+</div>
+
+<script>
+const message = `Out of everyone in this world… somehow I got you 🫶  
+
+Even through a screen,  
+you became someone truly special to me 💫  
+
+I hope today feels soft, calm, and a little brighter 🌷  
+
+-- Your Danone 🫠✨`;
+
+let started = false;
+
+function show() {
+  if (started) return;
+  started = true;
+
+  document.getElementById("title").style.display = "block";
+  document.getElementById("text").style.display = "block";
+  typeText();
+
+  // 🎶 Play music
+  document.getElementById("music").play();
+}
+
+/* Typing effect (natural speed) */
+function typeText() {
+  let i = 0;
+  const textEl = document.getElementById("text");
+
+  function typing() {
+    if (i < message.length) {
+      textEl.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typing, 25 + Math.random() * 30);
+    }
+  }
+
+  typing();
+}
+
+/* 🍁 Snowfall-style leaves */
+setInterval(() => {
+  let leaf = document.createElement("div");
+  leaf.className = "leaf";
+  leaf.innerHTML = "🍁";
+
+  leaf.style.left = Math.random() * 100 + "vw";
+  leaf.style.animationDuration = (5 + Math.random() * 3) + "s";
+
+  document.body.appendChild(leaf);
+
+  setTimeout(() => leaf.remove(), 8000);
+}, 900);
+</script>
+
+</body>
+</html>
