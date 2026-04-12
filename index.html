@@ -1,145 +1,142 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>For Khadija 🪻</title>
+<title>Happy Birthday Papa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Dancing+Script&display=swap" rel="stylesheet">
 
 <style>
 body {
   margin: 0;
   height: 100vh;
-  background: linear-gradient(135deg, #dcd6f7, #c3bef0);
+  background: linear-gradient(135deg, #1b1b2f, #162447);
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: 'Segoe UI', cursive;
+  font-family: 'Playfair Display', serif;
   overflow: hidden;
 }
 
-/* 🍁 Snow-like falling leaves */
+/* 🍁 Leaves */
 .leaf {
   position: absolute;
   top: -10px;
-  font-size: 16px;
-  opacity: 0.85;
+  font-size: 14px;
+  opacity: 0.8;
   animation: fall linear forwards;
 }
-
 @keyframes fall {
-  0% {
-    transform: translateX(0) translateY(-10px) rotate(0deg);
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateX(20px) translateY(50vh) rotate(180deg);
-  }
-  100% {
-    transform: translateX(-20px) translateY(110vh) rotate(360deg);
-    opacity: 0.7;
-  }
+  0% {transform: translateY(-10px) rotate(0deg);}
+  100% {transform: translateY(110vh) rotate(360deg);}
 }
 
-/* Card */
-.card {
-  text-align: center;
-}
-
-/* Button */
-button {
-  padding: 14px 24px;
-  font-size: 17px;
-  border: none;
-  background: #7b6dc6;
-  color: white;
-  border-radius: 20px;
+/* ✉️ Envelope */
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 210px;
+  background: #2c2c3e;
+  border-radius: 10px;
   cursor: pointer;
-  transition: 0.3s;
-}
-button:hover {
-  transform: scale(1.08);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
 }
 
-/* Title */
-h1 {
-  display: none;
-  color: #4b3f72;
-  font-size: 2em;
-  margin-bottom: 10px;
-  animation: fade 1.5s ease forwards;
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #3a3a5f;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: 0.7s ease;
+}
+
+/* 📜 Letter */
+.letter {
+  position: absolute;
+  width: 280px;
+  height: auto;
+  min-height: 180px;
+  background: linear-gradient(135deg, #fdfaf6, #f1ece4);
+  color: #333;
+  top: 20px;
+  left: 20px;
+  border-radius: 8px;
+  padding: 15px;
+  box-sizing: border-box;
+  transform: translateY(110%);
+  transition: 0.8s ease;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.08);
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.open .letter {
+  transform: translateY(0);
 }
 
 /* Text */
-#text {
-  display: none;
-  color: #2f2f2f;
-  font-size: 1.1em;
-  max-width: 320px;
-  margin: auto;
-  line-height: 1.6;
-  white-space: pre-line;
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  margin-bottom: 6px;
 }
 
-/* Fade animation */
-@keyframes fade {
-  from {opacity: 0; transform: translateY(10px);}
-  to {opacity: 1; transform: translateY(0);}
+p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 6px 0;
+}
+
+.signature {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: bold;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-  <button onclick="show()">Click here pookie 🌷✨</button>
+<div class="envelope" onclick="toggleEnvelope(this)">
+  <div class="flap"></div>
 
-  <h1 id="title">Happy Birthday Khadija 💜💞</h1>
+  <div class="letter">
+    <h1>Happy Birthday Papa</h1>
+    
+    <p>
+      Wishing you a great day and good health always.<br>
+      Thank you for everything you do for us.
+    </p>
 
-  <p id="text"></p>
-
-  <!-- 🎶 Music -->
-  <audio id="music" src="music.mp3"></audio>
+    <p class="signature">— From all of us ❤️</p>
+  </div>
 </div>
 
+<audio id="music" src="music.mp3"></audio>
+
 <script>
-const message = `Out of everyone in this world… somehow I got you 🫶  
+let opened = false;
 
-Even through a screen,  
-you became someone truly special to me 💫  
+function toggleEnvelope(env) {
+  const music = document.getElementById("music");
 
-I hope today feels soft, calm, and a little brighter 🌷  
-
-— Your Danone 🫠✨`;
-
-let started = false;
-
-function show() {
-  if (started) return;
-  started = true;
-
-  document.getElementById("title").style.display = "block";
-  document.getElementById("text").style.display = "block";
-  typeText();
-
-  // 🎶 Play music
-  document.getElementById("music").play();
-}
-
-/* Typing effect (natural speed) */
-function typeText() {
-  let i = 0;
-  const textEl = document.getElementById("text");
-
-  function typing() {
-    if (i < message.length) {
-      textEl.innerHTML += message.charAt(i);
-      i++;
-      setTimeout(typing, 25 + Math.random() * 30);
-    }
+  if (!opened) {
+    env.classList.add("open");
+    music.play();
+    opened = true;
+  } else {
+    env.classList.remove("open");
+    music.pause();
+    music.currentTime = 0;
+    opened = false;
   }
-
-  typing();
 }
 
-/* 🍁 Snowfall-style leaves */
+/* 🍁 Leaves */
 setInterval(() => {
   let leaf = document.createElement("div");
   leaf.className = "leaf";
@@ -151,7 +148,7 @@ setInterval(() => {
   document.body.appendChild(leaf);
 
   setTimeout(() => leaf.remove(), 8000);
-}, 900);
+}, 800);
 </script>
 
 </body>
